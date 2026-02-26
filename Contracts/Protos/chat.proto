@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+option csharp_namespace = "Grpc.Chat";
+
+package chat;
+
+service Chat {
+    rpc SendMsg (ChatMessage) returns (ChatMessage);
+}
+
+message ChatMessage {
+    string userName = 1;
+    string msg = 2;
+}
