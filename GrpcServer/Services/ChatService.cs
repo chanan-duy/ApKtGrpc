@@ -7,12 +7,12 @@ public class ChatService(ILogger<ChatService> logger) : Chat.ChatBase
 {
 	public override Task<ChatMessage> SendMsg(ChatMessage request, ServerCallContext context)
 	{
-		logger.LogInformation("The message is received from {UserName}", request.UserName);
+		logger.LogInformation("Received '{Msg}' from '{UserName}'", request.Msg, request.UserName);
 
 		return Task.FromResult(new ChatMessage
 		{
-			UserName = request.UserName,
-			Msg = $"echo: {request.Msg}",
+			UserName = $"another {request.UserName}",
+			Msg = $"(echo) {request.Msg}",
 		});
 	}
 }
